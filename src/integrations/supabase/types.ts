@@ -14,13 +14,167 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      historico_pontos: {
+        Row: {
+          criado_em: string | null
+          id: string
+          motivo: string
+          pontos: number
+          utilizador_id: string
+        }
+        Insert: {
+          criado_em?: string | null
+          id?: string
+          motivo: string
+          pontos: number
+          utilizador_id: string
+        }
+        Update: {
+          criado_em?: string | null
+          id?: string
+          motivo?: string
+          pontos?: number
+          utilizador_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "historico_pontos_utilizador_id_fkey"
+            columns: ["utilizador_id"]
+            isOneToOne: false
+            referencedRelation: "perfis"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      incidentes: {
+        Row: {
+          activo: boolean
+          confirmacoes: number
+          criado_em: string | null
+          descricao: string | null
+          expira_em: string
+          id: string
+          latitude: number
+          longitude: number
+          negacoes: number
+          tipo: string
+          utilizador_id: string
+        }
+        Insert: {
+          activo?: boolean
+          confirmacoes?: number
+          criado_em?: string | null
+          descricao?: string | null
+          expira_em?: string
+          id?: string
+          latitude: number
+          longitude: number
+          negacoes?: number
+          tipo: string
+          utilizador_id: string
+        }
+        Update: {
+          activo?: boolean
+          confirmacoes?: number
+          criado_em?: string | null
+          descricao?: string | null
+          expira_em?: string
+          id?: string
+          latitude?: number
+          longitude?: number
+          negacoes?: number
+          tipo?: string
+          utilizador_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "incidentes_utilizador_id_fkey"
+            columns: ["utilizador_id"]
+            isOneToOne: false
+            referencedRelation: "perfis"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      perfis: {
+        Row: {
+          avatar_url: string | null
+          criado_em: string | null
+          id: string
+          nivel: string
+          nome: string | null
+          pontos: number
+          telefone: string | null
+        }
+        Insert: {
+          avatar_url?: string | null
+          criado_em?: string | null
+          id: string
+          nivel?: string
+          nome?: string | null
+          pontos?: number
+          telefone?: string | null
+        }
+        Update: {
+          avatar_url?: string | null
+          criado_em?: string | null
+          id?: string
+          nivel?: string
+          nome?: string | null
+          pontos?: number
+          telefone?: string | null
+        }
+        Relationships: []
+      }
+      votos_incidentes: {
+        Row: {
+          criado_em: string | null
+          id: string
+          incidente_id: string
+          tipo_voto: string
+          utilizador_id: string
+        }
+        Insert: {
+          criado_em?: string | null
+          id?: string
+          incidente_id: string
+          tipo_voto: string
+          utilizador_id: string
+        }
+        Update: {
+          criado_em?: string | null
+          id?: string
+          incidente_id?: string
+          tipo_voto?: string
+          utilizador_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "votos_incidentes_incidente_id_fkey"
+            columns: ["incidente_id"]
+            isOneToOne: false
+            referencedRelation: "incidentes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "votos_incidentes_utilizador_id_fkey"
+            columns: ["utilizador_id"]
+            isOneToOne: false
+            referencedRelation: "perfis"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      calcular_nivel_utilizador: { Args: { _pontos: number }; Returns: string }
+      registar_pontos: {
+        Args: { _motivo: string; _pontos: number; _utilizador_id: string }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never
