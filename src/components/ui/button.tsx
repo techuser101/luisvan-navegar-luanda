@@ -11,6 +11,10 @@ const buttonVariants = cva(
       variant: {
         default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
+        luisvan: "bg-accent text-accent-foreground shadow-lg shadow-accent/25 hover:bg-accent/90 active:scale-[0.98]",
+        primario: "bg-primary text-primary-foreground shadow hover:bg-primary/90 active:scale-[0.98]",
+        softSuccess: "bg-success-soft text-success hover:bg-success-soft/80",
+        softDanger: "bg-danger-soft text-danger hover:bg-danger-soft/80",
         outline:
           "border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground",
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",

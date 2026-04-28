@@ -1,31 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import 'leaflet/dist/leaflet.css';
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
-/*
- * Design system definition.
- *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
- */
-
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -45,100 +30,124 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-ring-offset-background: var(--background);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-water: var(--water);
+  --color-earth: var(--earth);
+  --color-neutral-soft: var(--neutral-soft);
+  --font-sans: var(--fonte-principal);
 }
 
 :root {
+  --cor-primaria: #CC0000;
+  --cor-acento: #F97316;
+  --cor-fundo: #F8FAFC;
+  --cor-cartao: #FFFFFF;
+  --cor-sucesso: #10B981;
+  --cor-perigo: #EF4444;
+  --cor-aviso: #F59E0B;
+  --cor-texto: #1E293B;
+  --cor-texto-suave: #64748B;
+  --cor-borda: #E2E8F0;
+  --cor-agua: #2563EB;
+  --cor-buraco: #92400E;
+  --cor-neutra: #6B7280;
+  --fonte-principal: 'Inter', system-ui, sans-serif;
+
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --background: oklch(0.984 0.003 247.858);
+  --foreground: oklch(0.279 0.041 260.031);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: oklch(0.279 0.041 260.031);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
+  --popover-foreground: oklch(0.279 0.041 260.031);
+  --primary: oklch(0.443 0.181 27.2);
+  --primary-foreground: oklch(1 0 0);
   --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
+  --secondary-foreground: oklch(0.279 0.041 260.031);
   --muted: oklch(0.968 0.007 247.896);
   --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --accent: oklch(0.705 0.187 47.604);
+  --accent-foreground: oklch(1 0 0);
+  --destructive: oklch(0.637 0.237 25.331);
+  --destructive-foreground: oklch(1 0 0);
   --border: oklch(0.929 0.013 255.508);
   --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --ring: oklch(0.443 0.181 27.2);
+  --success: oklch(0.696 0.17 162.48);
+  --success-soft: oklch(0.96 0.045 160);
+  --danger: oklch(0.637 0.237 25.331);
+  --danger-soft: oklch(0.97 0.035 25);
+  --warning: oklch(0.769 0.188 70.08);
+  --water: oklch(0.546 0.215 262.881);
+  --earth: oklch(0.47 0.12 60);
+  --neutral-soft: oklch(0.95 0.005 250);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
 }
 
-.dark {
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
-}
+.dark { color-scheme: light; }
 
 @layer base {
-  * {
-    border-color: var(--color-border);
-  }
+  * { border-color: var(--color-border); }
+  html { font-family: var(--fonte-principal); }
+  body { margin: 0; background-color: var(--color-background); color: var(--color-foreground); font-size: 15px; font-weight: 400; }
+  h1 { font-size: 26px; font-weight: 700; letter-spacing: 0; }
+  h2 { font-size: 18px; font-weight: 600; letter-spacing: 0; }
+  label { font-size: 13px; font-weight: 500; }
+}
 
-  body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
-  }
+@layer components {
+  .app-shell { min-height: 100vh; background: var(--cor-fundo); padding-bottom: 76px; }
+  .cabecalho-app { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 16px; border-bottom: 1px solid var(--cor-borda); background: color-mix(in oklab, var(--cor-cartao) 92%, transparent); padding: 12px 16px; backdrop-filter: blur(16px); }
+  .logo-luisvan { color: var(--cor-primaria); font-weight: 800; letter-spacing: 0; }
+  .campo-app { width: 100%; border-radius: 10px; border: 1px solid var(--cor-borda); background: var(--cor-cartao); padding: 10px 12px; color: var(--cor-texto); outline: none; transition: border-color .2s, box-shadow .2s; }
+  .campo-app:focus { border-color: var(--cor-primaria); box-shadow: 0 0 0 3px color-mix(in oklab, var(--cor-primaria) 15%, transparent); }
+  .cartao-app { border: 1px solid var(--cor-borda); background: var(--cor-cartao); box-shadow: 0 14px 35px color-mix(in oklab, var(--cor-texto) 8%, transparent); border-radius: 12px; }
+  .cartao-incidente { cursor: pointer; border: 1px solid var(--cor-borda); border-radius: 12px; background: var(--cor-cartao); padding: 14px; transition: transform .2s, box-shadow .2s, border-color .2s; }
+  .cartao-incidente:hover { transform: translateY(-2px); border-color: color-mix(in oklab, var(--cor-acento) 50%, var(--cor-borda)); box-shadow: 0 14px 25px color-mix(in oklab, var(--cor-texto) 10%, transparent); }
+  .barra-inferior { position: fixed; inset-inline: 0; bottom: 0; z-index: 60; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--cor-borda); background: var(--cor-cartao); padding: 8px 8px max(8px, env(safe-area-inset-bottom)); box-shadow: 0 -12px 28px color-mix(in oklab, var(--cor-texto) 8%, transparent); }
+  .item-navegacao { display: flex; flex-direction: column; align-items: center; gap: 3px; border-radius: 10px; padding: 7px 4px; color: var(--cor-texto-suave); font-size: 12px; font-weight: 600; transition: color .2s, background .2s, transform .2s; }
+  .item-navegacao:hover { background: color-mix(in oklab, var(--cor-primaria) 8%, transparent); transform: translateY(-1px); }
+  .item-navegacao.activo { color: var(--cor-primaria); background: color-mix(in oklab, var(--cor-primaria) 10%, transparent); }
+  .badge-tipo, .badge-nivel { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 4px 9px; font-size: 12px; font-weight: 700; }
+  .badge-tipo-engarrafamento { background: color-mix(in oklab, var(--cor-acento) 16%, white); color: var(--cor-acento); }
+  .badge-tipo-acidente { background: color-mix(in oklab, var(--cor-perigo) 14%, white); color: var(--cor-perigo); }
+  .badge-tipo-obras { background: color-mix(in oklab, var(--cor-aviso) 18%, white); color: #9A5A00; }
+  .badge-tipo-buraco { background: color-mix(in oklab, var(--cor-buraco) 14%, white); color: var(--cor-buraco); }
+  .badge-tipo-alagamento { background: color-mix(in oklab, var(--cor-agua) 14%, white); color: var(--cor-agua); }
+  .badge-tipo-outro { background: var(--neutral-soft); color: var(--cor-neutra); }
+  .badge-nivel-iniciante { background: var(--neutral-soft); color: var(--cor-neutra); }
+  .badge-nivel-colaborador { background: var(--success-soft); color: var(--cor-sucesso); }
+  .badge-nivel-expert { background: color-mix(in oklab, var(--cor-agua) 14%, white); color: var(--cor-agua); }
+  .badge-nivel-guardião { background: color-mix(in oklab, var(--cor-aviso) 18%, white); color: #9A5A00; }
+  .marcador-mini { display: inline-flex; height: 36px; width: 36px; flex: none; align-items: center; justify-content: center; border-radius: 999px; background: var(--neutral-soft); color: var(--cor-neutra); }
+  .marcador-engarrafamento { background: color-mix(in oklab, var(--cor-acento) 16%, white); color: var(--cor-acento); }
+  .marcador-acidente { background: color-mix(in oklab, var(--cor-perigo) 14%, white); color: var(--cor-perigo); }
+  .marcador-obras { background: color-mix(in oklab, var(--cor-aviso) 18%, white); color: #9A5A00; }
+  .marcador-buraco { background: color-mix(in oklab, var(--cor-buraco) 14%, white); color: var(--cor-buraco); }
+  .marcador-alagamento { background: color-mix(in oklab, var(--cor-agua) 14%, white); color: var(--cor-agua); }
+  .texto-suave { color: var(--cor-texto-suave); }
+  .estado-pagina { min-height: 100vh; display: grid; place-items: center; color: var(--cor-texto-suave); }
+  .mapa-luisvan { height: calc(100vh - 122px); width: 100%; z-index: 0; }
+  .leaflet-popup-content-wrapper { border-radius: 12px; }
+  .leaflet-popup-content { margin: 12px; min-width: 230px; }
+}
+
+@media (min-width: 768px) {
+  .app-shell { padding-bottom: 84px; }
+  .cabecalho-app { padding-inline: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
