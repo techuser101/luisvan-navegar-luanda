@@ -1,12 +1,13 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { MapPin, Navigation, Search } from "lucide-react";
-import { MapContainer, Marker, Polyline, Popup, TileLayer } from "react-leaflet";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { BadgeTipo } from "@/components/BadgeTipo";
 import { supabase } from "@/integrations/supabase/client";
-import { centroLuanda, incidentePertoDaRota, type Incidente } from "@/lib/luisvan";
+import { incidentePertoDaRota, type Incidente } from "@/lib/luisvan";
+
+const MapaRotas = lazy(() => import("@/components/MapaRotas").then((modulo) => ({ default: modulo.MapaRotas })));
 
 interface ResultadoGeocoding { lat: string; lon: string; display_name: string; }
 interface RotaCalculada { coordenadas: Array<[number, number]>; distanciaKm: number; duracaoMin: number; origem: [number, number]; destino: [number, number]; }
@@ -29,8 +30,10 @@ function RotasAlternativas() {
   const [rota, definirRota] = useState<RotaCalculada | null>(null);
   const [incidentes, definirIncidentes] = useState<Incidente[]>([]);
   const [carregando, definirCarregando] = useState(false);
+  const [navegadorPronto, definirNavegadorPronto] = useState(false);
 
   useEffect(() => { supabase.from("incidentes").select("*").eq("activo", true).gt("expira_em", new Date().toISOString()).then(({ data }) => definirIncidentes(data ?? [])); }, []);
+  useEffect(() => { definirNavegadorPronto(true); }, []);
 
   const incidentesNaRota = useMemo(() => rota ? incidentes.filter((incidente) => incidentePertoDaRota(incidente, rota.coordenadas, 500)) : [], [incidentes, rota]);
 
@@ -63,7 +66,7 @@ function RotasAlternativas() {
           <Button variant="primario" className="w-full" onClick={verRotas} disabled={carregando}><Search className="size-4" />{carregando ? "A procurar..." : "Ver Rotas"}</Button>
           {rota && <div className="space-y-3 border-t pt-4"><div className="grid grid-cols-2 gap-3"><div className="rounded-xl bg-muted p-3"><p className="text-sm text-muted-foreground">Distância</p><strong>{rota.distanciaKm.toFixed(1)} km</strong></div><div className="rounded-xl bg-muted p-3"><p className="text-sm text-muted-foreground">Duração</p><strong>{Math.round(rota.duracaoMin)} min</strong></div></div>{incidentesNaRota.length ? <div className="rounded-xl bg-warning/20 p-3 font-semibold text-foreground">⚠️ Há {incidentesNaRota.length} incidente(s) nesta rota</div> : <div className="rounded-xl bg-success-soft p-3 font-semibold text-success">✓ Rota sem incidentes reportados</div>}<div className="space-y-2">{incidentesNaRota.map((incidente) => <div key={incidente.id} className="rounded-lg border p-2"><BadgeTipo tipo={incidente.tipo} /><p className="mt-1 text-sm text-muted-foreground">{incidente.descricao || "Sem descrição"}</p></div>)}</div></div>}
         </aside>
-        <section className="cartao-app overflow-hidden"><MapContainer center={rota?.origem ?? centroLuanda} zoom={12} className="h-[68vh] min-h-[460px] w-full"><TileLayer attribution='&copy; OpenStreetMap' url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />{rota && <><Marker position={rota.origem}><Popup>Origem</Popup></Marker><Marker position={rota.destino}><Popup>Destino</Popup></Marker><Polyline positions={rota.coordenadas} pathOptions={{ color: "#3B82F6", weight: 5 }} /></>}{incidentesNaRota.map((incidente) => <Marker key={incidente.id} position={[incidente.latitude, incidente.longitude]}><Popup>{incidente.descricao || "Incidente na rota"}</Popup></Marker>)}</MapContainer></section>
+        <section className="cartao-app overflow-hidden">{navegadorPronto ? <Suspense fallback={<div className="estado-pagina min-h-[460px]">A abrir o mapa...</div>}><MapaRotas rota={rota} incidentesNaRota={incidentesNaRota} /></Suspense> : <div className="estado-pagina min-h-[460px]">A abrir o mapa...</div>}</section>
       </section>
     </main>
   );

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MapContainer, Marker, Popup, TileLayer, useMap } from "react-leaflet";
 import L from "leaflet";
@@ -44,7 +44,6 @@ export function MapaIncidentes() {
   const [manual, definirManual] = useState(false);
   const [latitudeManual, definirLatitudeManual] = useState(String(centroLuanda[0]));
   const [longitudeManual, definirLongitudeManual] = useState(String(centroLuanda[1]));
-  const popupRefs = useRef<Record<string, L.Popup | null>>({});
 
   const incidentesFiltrados = useMemo(() => incidentes.filter((incidente) => filtro === "todos" || incidente.tipo === filtro), [incidentes, filtro]);
 
@@ -117,7 +116,7 @@ export function MapaIncidentes() {
         <ControladorMapa incidente={incidenteSeleccionado} />
         {incidentesFiltrados.map((incidente) => (
           <Marker key={incidente.id} position={[incidente.latitude, incidente.longitude]} icon={criarIcone(incidente.tipo)} eventHandlers={{ click: () => definirIncidenteSeleccionado(incidente) }}>
-            <Popup ref={(ref) => { popupRefs.current[incidente.id] = ref; }}>
+            <Popup>
               <div className="space-y-2">
                 <h2>{nomeTipoIncidente(incidente.tipo)}</h2>
                 <p className="text-sm text-muted-foreground">{incidente.descricao || "Sem descrição"}</p>
