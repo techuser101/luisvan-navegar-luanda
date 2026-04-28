@@ -139,8 +139,15 @@
   .texto-suave { color: var(--cor-texto-suave); }
   .estado-pagina { min-height: 100vh; display: grid; place-items: center; color: var(--cor-texto-suave); }
   .mapa-luisvan { height: calc(100vh - 122px); width: 100%; z-index: 0; }
+  .perfil-fundo { background: radial-gradient(circle at top left, color-mix(in oklab, var(--cor-primaria) 9%, transparent), transparent 28rem), var(--cor-fundo); }
+  .animate-pulse { animation: pulse-luisvan 1.4s ease-in-out infinite; }
   .leaflet-popup-content-wrapper { border-radius: 12px; }
   .leaflet-popup-content { margin: 12px; min-width: 230px; }
+}
+
+@keyframes pulse-luisvan {
+  0%, 100% { opacity: .58; }
+  50% { opacity: 1; }
 }
 
 @media (min-width: 768px) {
