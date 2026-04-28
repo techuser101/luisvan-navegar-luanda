@@ -1,5 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { MapContainer, Marker, Popup, TileLayer, useMap } from "react-leaflet";
 import L from "leaflet";
 import { Menu, Bell, User, Plus, Search, Check, X, LocateFixed } from "lucide-react";
@@ -21,9 +20,8 @@ function ControladorMapa({ incidente }: { incidente: Incidente | null }) {
 
 function criarIcone(tipo: string) {
   const cor = tiposIncidente.find((item) => item.tipo === tipo)?.cor ?? "var(--cor-neutra)";
-  const html = renderToStaticMarkup(<IconeTipo tipo={tipo} className="size-5" />);
   return L.divIcon({
-    html: `<div class="icone-mapa" style="--cor-marcador:${cor}">${html}</div>`,
+    html: `<div class="icone-mapa" style="--cor-marcador:${cor}">!</div>`,
     className: "",
     iconSize: [42, 42],
     iconAnchor: [21, 42],
@@ -47,27 +45,26 @@ export function MapaIncidentes() {
 
   const incidentesFiltrados = useMemo(() => incidentes.filter((incidente) => filtro === "todos" || incidente.tipo === filtro), [incidentes, filtro]);
 
-  const carregarIncidentes = async () => {
+  const carregarIncidentes = useCallback(async () => {
     const { data, error } = await supabase
       .from("incidentes")
       .select("*")
       .eq("activo", true)
       .gt("expira_em", new Date().toISOString())
-      .order("criado_em", { ascending: false });
+      .order("criado_em", { ascending: false })
+      .limit(250);
     if (error) toast.error("Erro ao carregar incidentes.");
     definirIncidentes(data ?? []);
-  };
+  }, []);
 
   useEffect(() => {
     void carregarIncidentes();
     const canal = supabase.channel("incidentes-ao-vivo").on("postgres_changes", { event: "*", schema: "public", table: "incidentes" }, () => void carregarIncidentes()).subscribe();
     const verificador = window.setInterval(async () => {
-      const expirados = incidentes.filter((incidente) => new Date(incidente.expira_em).getTime() < Date.now());
-      await Promise.all(expirados.map((incidente) => supabase.from("incidentes").update({ activo: false }).eq("id", incidente.id)));
-      if (expirados.length) void carregarIncidentes();
+      definirIncidentes((actuais) => atuais.filter((incidente) => new Date(incidente.expira_em).getTime() > Date.now()));
     }, 300000);
     return () => { supabase.removeChannel(canal); window.clearInterval(verificador); };
-  }, [incidentes.length]);
+  }, [carregarIncidentes]);
 
   const abrirReporte = () => {
     if (!utilizador) { toast.info("Tens de iniciar sessão para reportar incidentes"); window.location.href = "/entrar"; return; }
