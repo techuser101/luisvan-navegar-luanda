@@ -61,7 +61,7 @@ export function MapaIncidentes() {
     void carregarIncidentes();
     const canal = supabase.channel("incidentes-ao-vivo").on("postgres_changes", { event: "*", schema: "public", table: "incidentes" }, () => void carregarIncidentes()).subscribe();
     const verificador = window.setInterval(async () => {
-      definirIncidentes((actuais) => atuais.filter((incidente) => new Date(incidente.expira_em).getTime() > Date.now()));
+      definirIncidentes((actuais) => actuais.filter((incidente) => new Date(incidente.expira_em).getTime() > Date.now()));
     }, 300000);
     return () => { supabase.removeChannel(canal); window.clearInterval(verificador); };
   }, [carregarIncidentes]);
