@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { BadgeTipo } from "@/components/BadgeTipo";
 import { supabase } from "@/integrations/supabase/client";
-import { centroLuanda, incidentePertoDaRota, type Incidente } from "@/lib/luisvan";
+import { incidentePertoDaRota, type Incidente } from "@/lib/luisvan";
 
 const MapaRotas = lazy(() => import("@/components/MapaRotas").then((modulo) => ({ default: modulo.MapaRotas })));
 
